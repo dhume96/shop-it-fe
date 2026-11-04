@@ -4,8 +4,8 @@ This template provides a minimal setup to get React working in Vite with HMR and
 
 ## Product API
 
-The catalog, product detail, and cart load products from `${API_URL}/products`.
-Set `API_URL` in `.env.local` for local development or in the frontend
+The catalog, product detail, and cart load products from `${VITE_API_URL}/products`.
+Set `VITE_API_URL` in `.env.local` for local development or in the frontend
 deployment environment. `.env.example` contains the deployed backend URL.
 
 Currently, two official plugins are available:

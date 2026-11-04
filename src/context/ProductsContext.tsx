@@ -9,7 +9,7 @@ type ProductsContextValue = {
 }
 
 const ProductsContext = createContext<ProductsContextValue | null>(null)
-const apiUrl = import.meta.env.API_URL?.replace(/\/+$/, '')
+const apiUrl = import.meta.env.VITE_API_URL?.replace(/\/+$/, '')
 
 export function ProductsProvider({ children }: { children: ReactNode }) {
   const [products, setProducts] = useState<Product[]>([])
@@ -28,7 +28,7 @@ export function ProductsProvider({ children }: { children: ReactNode }) {
 
       try {
         if (!apiUrl) {
-          throw new Error('API_URL is not configured.')
+          throw new Error('VITE_API_URL is not configured.')
         }
 
         const response = await fetch(`${apiUrl}/products`, {
