@@ -1,14 +1,31 @@
 import { Link } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
-import { formatPrice, products } from '../data/products'
+import { useProducts } from '../context/ProductsContext'
+import { formatPrice } from '../data/products'
 
 function CartPage() {
+  const { products, loading, error, reload } = useProducts()
   const { items, updateQuantity, removeFromCart } = useCart()
   const cartProducts = items.flatMap((item) => {
     const product = products.find((entry) => entry.id === item.productId)
     return product ? [{ ...product, quantity: item.quantity }] : []
   })
   const total = cartProducts.reduce((sum, product) => sum + product.price * product.quantity, 0)
+
+  if (loading) {
+    return <section className="page-content cart-page" role="status">Cargando productos...</section>
+  }
+
+  if (error) {
+    return (
+      <section className="page-content cart-page" role="alert">
+        <p>No se pudieron cargar los productos del carrito: {error}</p>
+        <button className="product-add-to-cart" type="button" onClick={reload}>
+          Intentar de nuevo
+        </button>
+      </section>
+    )
+  }
 
   if (cartProducts.length === 0) {
     return (
@@ -29,7 +46,7 @@ function CartPage() {
         <div className="cart-items">
           {cartProducts.map((product) => (
             <article className="cart-item" key={product.id}>
-              <img src={product.image} alt={product.title} />
+              <img src={product.imageUrl} alt={product.title} />
               <div className="cart-item-info">
                 <h2>{product.title}</h2>
                 <p>{formatPrice(product.price)}</p>

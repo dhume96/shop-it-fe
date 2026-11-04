@@ -4,6 +4,7 @@ import CartPage from './pages/CartPage'
 import ProductPage from './pages/ProductPage'
 import ProfilePage from './pages/ProfilePage'
 import { CartProvider, useCart } from './context/CartContext'
+import { ProductsProvider } from './context/ProductsContext'
 import './App.css'
 
 function ShopLayout() {
@@ -46,9 +47,11 @@ export const router = createBrowserRouter([
 
 function App() {
   return (
-    <CartProvider>
-      <RouterProvider router={router} />
-    </CartProvider>
+    <ProductsProvider>
+      <CartProvider>
+        <RouterProvider router={router} />
+      </CartProvider>
+    </ProductsProvider>
   )
 }
 

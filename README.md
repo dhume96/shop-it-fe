@@ -2,6 +2,12 @@
 
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
+## Product API
+
+The catalog, product detail, and cart load products from `${API_URL}/products`.
+Set `API_URL` in `.env.local` for local development or in the frontend
+deployment environment. `.env.example` contains the deployed backend URL.
+
 Currently, two official plugins are available:
 
 - [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
