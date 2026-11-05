@@ -4,13 +4,14 @@ import { useAuth } from '../context/AuthContext'
 
 const apiUrl = import.meta.env.VITE_API_URL?.replace(/\/+$/, '')
 
-type Profile = { firstName: string; lastName: string; email: string }
+type Profile = { firstName: string; lastName: string; email: string; phoneNumber?: string | null }
 
 function isProfile(value: unknown): value is Profile {
   return typeof value === 'object' && value !== null &&
     'firstName' in value && typeof value.firstName === 'string' &&
     'lastName' in value && typeof value.lastName === 'string' &&
-    'email' in value && typeof value.email === 'string'
+    'email' in value && typeof value.email === 'string' &&
+    (!('phoneNumber' in value) || value.phoneNumber === null || typeof value.phoneNumber === 'string')
 }
 
 function ProfilePage() {
@@ -56,6 +57,7 @@ function ProfilePage() {
         <dl className="profile-details">
           <div><dt>Nombre completo</dt><dd>{profile.firstName} {profile.lastName}</dd></div>
           <div><dt>Correo electrónico</dt><dd>{profile.email}</dd></div>
+          <div><dt>Número de teléfono</dt><dd>{profile.phoneNumber || 'No registrado'}</dd></div>
         </dl>
       ) : error ? (
         <div role="alert">
