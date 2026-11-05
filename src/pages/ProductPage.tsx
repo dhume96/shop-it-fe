@@ -44,6 +44,7 @@ function ProductPage() {
           <p className="eyebrow">Joyería</p>
           <h1>{product.title}</h1>
           <p className="product-detail-price">{formatPrice(product.price)}</p>
+          {product.size && <p className="product-size">Talla: {product.size}</p>}
           <p className="product-description">{product.description}</p>
           <button
             className="product-add-to-cart"

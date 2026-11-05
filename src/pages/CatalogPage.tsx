@@ -26,7 +26,8 @@ function CatalogPage() {
             <img src={product.imageUrl} alt={product.title} loading="lazy" />
             <div className="product-card-details">
               <h2>{product.title}</h2>
-              <p>{formatPrice(product.price)}</p>
+              {product.size && <p className="product-card-size">Talla: {product.size}</p>}
+              <p className="product-card-price">{formatPrice(product.price)}</p>
             </div>
           </Link>
         ))}

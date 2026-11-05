@@ -5,6 +5,7 @@ export type Product = {
   price: number
   description: string
   imageUrl: string
+  size?: string | null
 }
 
 const crcFormatter = new Intl.NumberFormat('es-CR', {
@@ -30,6 +31,7 @@ export function isProduct(value: unknown): value is Product {
     typeof product.price === 'number' &&
     Number.isFinite(product.price) &&
     typeof product.description === 'string' &&
-    typeof product.imageUrl === 'string'
+    typeof product.imageUrl === 'string' &&
+    (product.size === undefined || product.size === null || typeof product.size === 'string')
   )
 }
