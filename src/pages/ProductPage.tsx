@@ -1,5 +1,4 @@
-import { Link, useNavigate, useParams } from 'react-router-dom'
-import { useCart } from '../context/CartContext'
+import { Link, useParams } from 'react-router-dom'
 import { useProducts } from '../context/ProductsContext'
 import { formatPrice } from '../data/products'
 
@@ -7,8 +6,7 @@ function ProductPage() {
   const { productId } = useParams()
   const { products, loading, error, reload } = useProducts()
   const product = products.find((item) => item.id === productId)
-  const { addToCart } = useCart()
-  const navigate = useNavigate()
+  const waNumber = import.meta.env.VITE_WHATSAPP_NUMBER?.replace(/\/+$/, '')
 
   if (loading) {
     return <section className="page-content" role="status">Cargando producto...</section>
@@ -50,11 +48,15 @@ function ProductPage() {
             className="product-add-to-cart"
             type="button"
             onClick={() => {
-              addToCart(product.id)
-              navigate('/cart')
+              const phoneNumber = waNumber;
+              const message = encodeURIComponent(`Hola! Me gustaria saber mas sobre ${product.title}.`);
+              
+              const url = `https://wa.me/${phoneNumber}?text=${message}`;
+              
+              window.open(url, '_blank', 'noopener,noreferrer');
             }}
           >
-            Añadir al carrito
+            Hacer pedido por WhatsApp
           </button>
         </div>
       </article>
