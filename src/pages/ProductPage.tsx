@@ -1,4 +1,5 @@
 import { Link, useNavigate, useParams } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext'
 import { useCart } from '../context/CartContext'
 import { useProducts } from '../context/ProductsContext'
 import { formatPrice } from '../data/products'
@@ -8,6 +9,7 @@ function ProductPage() {
   const { products, loading, error, reload } = useProducts()
   const product = products.find((item) => item.id === productId)
   const { addToCart } = useCart()
+  const { authenticated } = useAuth()
   const navigate = useNavigate()
 
   if (loading) {
@@ -46,7 +48,7 @@ function ProductPage() {
           <p className="product-detail-price">{formatPrice(product.price)}</p>
           {product.size && <p className="product-size">Talla: {product.size}</p>}
           <p className="product-description">{product.description}</p>
-          <button
+          {authenticated ? <button
             className="product-add-to-cart"
             type="button"
             onClick={() => {
@@ -55,7 +57,7 @@ function ProductPage() {
             }}
           >
             Añadir al carrito
-          </button>
+          </button> : <Link className="product-add-to-cart" to="/login">Iniciar sesión</Link>}
         </div>
       </article>
     </section>
