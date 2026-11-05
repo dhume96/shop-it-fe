@@ -5,6 +5,7 @@ const tokenKey = 'shop-it-token'
 
 type AuthContextValue = {
   authenticated: boolean
+  sessionToken: string | null
   loading: boolean
   signIn: (token: string) => void
   signOut: () => void
@@ -77,7 +78,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, [token, verifiedToken])
 
-  return <AuthContext.Provider value={{ authenticated: Boolean(token && verifiedToken === token), loading: checking, signIn, signOut }}>{children}</AuthContext.Provider>
+  return <AuthContext.Provider value={{ authenticated: Boolean(token && verifiedToken === token), sessionToken: token && verifiedToken === token ? token : null, loading: checking, signIn, signOut }}>{children}</AuthContext.Provider>
 }
 
 export function useAuth() {

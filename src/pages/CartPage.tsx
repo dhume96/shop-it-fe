@@ -1,25 +1,20 @@
 import { Link } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
-import { useProducts } from '../context/ProductsContext'
 import { formatPrice } from '../data/products'
 
 function CartPage() {
-  const { products, loading, error, reload } = useProducts()
-  const { items, updateQuantity, removeFromCart } = useCart()
-  const cartProducts = items.flatMap((item) => {
-    const product = products.find((entry) => entry.id === item.productId)
-    return product ? [{ ...product, quantity: item.quantity }] : []
-  })
+  const { items, loading, saving, error, reload, updateQuantity, removeFromCart } = useCart()
+  const cartProducts = items.map(({ product, quantity }) => ({ ...product, quantity }))
   const total = cartProducts.reduce((sum, product) => sum + product.price * product.quantity, 0)
 
   if (loading) {
     return <section className="page-content cart-page" role="status">Cargando productos...</section>
   }
 
-  if (error) {
+  if (error && items.length === 0) {
     return (
       <section className="page-content cart-page" role="alert">
-        <p>No se pudieron cargar los productos del carrito: {error}</p>
+        <p>{error}</p>
         <button className="product-add-to-cart" type="button" onClick={reload}>
           Intentar de nuevo
         </button>
@@ -42,6 +37,7 @@ function CartPage() {
     <section className="page-content cart-page">
       <p className="eyebrow">Tu selección</p>
       <h1>Tu carrito</h1>
+      {error && <p role="alert">{error}</p>}
       <div className="cart-layout">
         <div className="cart-items">
           {cartProducts.map((product) => (
@@ -56,7 +52,7 @@ function CartPage() {
                       type="button"
                       aria-label="Reducir cantidad"
                       onClick={() => updateQuantity(product.id, product.quantity - 1)}
-                      disabled={product.quantity === 1}
+                      disabled={saving || product.quantity === 1}
                     >
                       −
                     </button>
@@ -64,6 +60,7 @@ function CartPage() {
                     <button
                       type="button"
                       aria-label="Aumentar cantidad"
+                      disabled={saving || product.quantity >= 10000}
                       onClick={() => updateQuantity(product.id, product.quantity + 1)}
                     >
                       +
@@ -71,6 +68,7 @@ function CartPage() {
                   </div>
                   <button
                     className="cart-remove"
+                    disabled={saving}
                     type="button"
                     onClick={() => removeFromCart(product.id)}
                   >

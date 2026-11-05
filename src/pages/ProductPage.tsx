@@ -8,7 +8,7 @@ function ProductPage() {
   const { productId } = useParams()
   const { products, loading, error, reload } = useProducts()
   const product = products.find((item) => item.id === productId)
-  const { addToCart } = useCart()
+  const { addToCart, loading: cartLoading, saving, error: cartError, reload: reloadCart } = useCart()
   const { authenticated } = useAuth()
   const navigate = useNavigate()
 
@@ -51,13 +51,14 @@ function ProductPage() {
           {authenticated ? <button
             className="product-add-to-cart"
             type="button"
-            onClick={() => {
-              addToCart(product.id)
-              navigate('/cart')
+            disabled={cartLoading || saving}
+            onClick={async () => {
+              if (await addToCart(product.id)) navigate('/cart')
             }}
           >
             Añadir al carrito
           </button> : <Link className="product-add-to-cart" to="/login">Iniciar sesión</Link>}
+          {authenticated && cartError && <div role="alert"><p>{cartError}</p><button className="text-link profile-retry" type="button" onClick={reloadCart}>Intentar de nuevo</button></div>}
         </div>
       </article>
     </section>

@@ -47,8 +47,8 @@ function ProtectedPage() {
 }
 
 function SessionCartProvider({ children }: { children: React.ReactNode }) {
-  const { authenticated } = useAuth()
-  return <CartProvider key={authenticated ? 'authenticated' : 'guest'}>{children}</CartProvider>
+  const { sessionToken } = useAuth()
+  return <CartProvider key={sessionToken ?? 'guest'}>{children}</CartProvider>
 }
 
 export const router = createBrowserRouter([
