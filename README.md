@@ -8,6 +8,14 @@ The catalog, product detail, and cart load products from `${VITE_API_URL}/produc
 Set `VITE_API_URL` in `.env.local` for local development or in the frontend
 deployment environment. `.env.example` contains the deployed backend URL.
 
+## PostHog feature flags
+
+Set `VITE_POSTHOG_PROJECT_TOKEN` and `VITE_POSTHOG_HOST` in the frontend
+environment. Components can use `useFeatureFlagEnabled('flag-key')` from
+`src/providers/FeatureFlagsProvider.tsx`. It returns `undefined` until the flag
+has loaded. PostHog event capture, autocapture, pageview capture, and session
+recording are disabled.
+
 Currently, two official plugins are available:
 
 - [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
