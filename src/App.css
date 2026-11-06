@@ -459,7 +459,7 @@ button:disabled { opacity: .6; cursor: not-allowed; }
 .inventory-item-info strong { color: var(--accent); font-size: 14px; }
 .inventory-delete { color: #a03838; }
 .inventory-dialog { width: min(560px, calc(100% - 32px)); max-height: calc(100% - 32px); padding: 28px; border: 0; border-radius: 8px; box-shadow: 0 20px 80px #17271933; }
-.inventory-dialog::backdrop { background: #17271999; }
+.inventory-dialog::backdrop { background: rgb(0 0 0 / 60%); }
 .inventory-dialog-header { justify-content: space-between; align-items: flex-start; margin-bottom: 22px; }
 .inventory-dialog-header p { margin: 0 0 4px; }
 .inventory-dialog-header h2 { margin: 0; font-size: 26px; }
