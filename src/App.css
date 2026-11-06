@@ -26,13 +26,23 @@
 }
 
 .site-header nav a,
+.site-header nav button,
 .text-link {
   color: var(--text);
   text-decoration: none;
 }
 
+.site-header nav button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
 .site-header nav a.active,
 .site-header nav a:hover,
+.site-header nav button:hover,
 .text-link {
   color: var(--accent);
 }

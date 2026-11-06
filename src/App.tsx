@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { createBrowserRouter, Link, Navigate, NavLink, Outlet, RouterProvider } from 'react-router-dom'
+import { createBrowserRouter, Link, Navigate, NavLink, Outlet, RouterProvider, useNavigate } from 'react-router-dom'
 import CatalogPage from './pages/CatalogPage'
 import ProductPage from './pages/ProductPage'
 import InventoryPage from './pages/InventoryPage'
@@ -8,6 +8,7 @@ import './App.css'
 
 function ShopLayout() {
   const [signedIn, setSignedIn] = useState(false)
+  const navigate = useNavigate()
 
   useEffect(() => {
     let expiryTimer: number | undefined
@@ -38,7 +39,7 @@ function ShopLayout() {
         <Link className="wordmark" to="/catalog">Kiko's</Link>
         <nav aria-label="Main navigation">
           <NavLink to="/catalog">Catálogo</NavLink>
-          {signedIn && <NavLink to="/inventory">Inventario</NavLink>}
+          {signedIn && <><NavLink to="/inventory">Inventario</NavLink><button type="button" onClick={() => { sessionStorage.removeItem('inventory-session'); window.dispatchEvent(new Event('inventory-session-change')); navigate('/catalog') }}>Cerrar sesión</button></>}
         </nav>
       </header>
       <main>
