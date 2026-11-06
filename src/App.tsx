@@ -35,7 +35,7 @@ function ShopLayout() {
   return (
     <div className="shop-app">
       <header className="site-header">
-        <Link className="wordmark" to="/catalog">Tienda</Link>
+        <Link className="wordmark" to="/catalog">Kiko's</Link>
         <nav aria-label="Main navigation">
           <NavLink to="/catalog">Catálogo</NavLink>
           {signedIn && <NavLink to="/inventory">Inventario</NavLink>}
